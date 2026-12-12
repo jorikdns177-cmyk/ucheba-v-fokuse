@@ -168,7 +168,7 @@
       <label>Предмет<select name="subject"><option value="math">Профильная математика</option><option value="russian">Русский язык</option></select></label>
       <label>Фото условия и решения<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
       <label>Условие задания, если его нет на фото<textarea name="condition" maxlength="4000" rows="3"></textarea></label>
-      <p class="hint">Для проверки снимок отправляется в OpenAI. Снимай при хорошем освещении, чтобы были видны все строки.</p>
+      <p class="hint">Для проверки снимок отправляется в Google Gemini. Снимай при хорошем освещении, чтобы были видны все строки.</p>
       <div class="actions"><button type="submit" class="primary">Проверить фото</button><button type="button" data-open="check">К проверке</button></div>
     </form>
     <p id="photo-review-status" role="status"></p><section id="photo-review-result" class="exam-lesson" aria-label="Разбор фотографии" hidden></section>
@@ -179,7 +179,7 @@
       <label>Тема<input name="topic" type="text" maxlength="500" required></label>
       <label>Текст сочинения<textarea name="essay" maxlength="20000" rows="10" required></textarea></label>
       <p id="essay-word-count" class="hint">Примерный объём — 0 слов. Минимум — 250, рекомендуемый объём — от 350.</p>
-      <p class="hint">Для разбора по критериям текст отправляется в OpenAI. Самостоятельность написания проверяет эксперт.</p>
+      <p class="hint">Для разбора по критериям текст отправляется в Google Gemini. Самостоятельность написания проверяет эксперт.</p>
       <div class="actions"><button type="submit" class="primary">Проверить сочинение</button><button type="button" data-open="check">К проверке</button></div>
     </form>
     <p><a class="exam-source" href="https://fipi.ru/itogovoe-sochinenie">Критерии и материалы ФИПИ</a></p>

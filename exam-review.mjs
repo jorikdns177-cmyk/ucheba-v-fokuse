@@ -120,6 +120,7 @@ for (const mode of ['photo', 'essay']) {
       });
       if (response.status === 503) throw new Error('ИИ-проверка пока не подключена.');
       if (response.status === 403) throw new Error('Открой приложение из Telegram с аккаунта, которому выдан доступ к ИИ-проверке.');
+      if (response.status === 429) throw new Error('Gemini ограничил число запросов. Попробуй позже.');
       if (!response.ok) throw new Error('Проверка не завершилась. Попробуй отправить работу ещё раз.');
       renderReview(container, await response.json(), subject);
     } catch (error) {

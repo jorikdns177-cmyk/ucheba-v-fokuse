@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const storageKey = 'study-in-focus-v1';
 let state = {};
 try { state = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
-const views = ['home', 'materials', 'explain', 'theory', 'quiz', 'check', 'plan', 'stats', 'profile'];
+const views = ['home', 'materials', 'explain', 'theory', 'quiz', 'check', 'photo-review', 'essay-review', 'plan', 'stats', 'profile'];
 const themeInputs = [...document.querySelectorAll('input[name=theme]')];
 state.examHistory ??= [];
 $('notes').value = state.draft || '';

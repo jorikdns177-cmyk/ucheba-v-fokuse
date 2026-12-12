@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
-function isAllowed(initData) {
+export function isAllowed(initData) {
   const { TELEGRAM_BOT_TOKEN, TELEGRAM_ALLOWED_USERS } = process.env;
   if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_ALLOWED_USERS || typeof initData !== 'string') return false;
   const params = new URLSearchParams(initData);

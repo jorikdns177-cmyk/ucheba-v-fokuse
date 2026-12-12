@@ -106,6 +106,10 @@ progress { display: block; width: min(100%, 420px); }
 #quiz-correct, #check-correct { white-space: pre-wrap; }
 #check-result { margin-top: .85rem; padding-top: .6rem; border-top: 1px solid #ffffff38; }
 #check-file-status:empty { display: none; }
+.review-form label { display: grid; gap: .35rem; margin-top: .75rem; }
+.review-form input, .review-form select { width: 100%; padding: .6rem; color: inherit; background: var(--base); border: 1px solid #ffffff60; border-radius: .65rem; font: inherit; }
+.review-form textarea { margin: 0; }
+#photo-review-result p, #essay-review-result p { white-space: pre-wrap; }
 .quiz-actions { margin-top: .75rem; }
 #quiz-result { margin-top: .85rem; padding-top: .6rem; border-top: 1px solid #ffffff38; }
 .exam-source { color: var(--accent); text-underline-offset: .2em; }

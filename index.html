@@ -14,6 +14,7 @@
   <script src="exam-quiz.js" defer></script>
   <script src="exam-check.js" defer></script>
   <script src="app.js" defer></script>
+  <script type="module" src="exam-review.mjs"></script>
 </head>
 <body>
 <div class="shell">
@@ -128,6 +129,10 @@
   </section>
   <section class="panel" id="check" hidden>
     <h2>Проверка заданий</h2>
+    <div class="actions">
+      <button data-open="photo-review">По фото</button>
+      <button data-open="essay-review">Итоговое сочинение</button>
+    </div>
     <p class="hint">Выбери задание из каталога ЕГЭ и введи свой ответ или решение.</p>
     <div class="exam-controls">
       <label for="check-subject">Предмет<select id="check-subject"><option value="math">Профильная математика</option><option value="russian">Русский язык</option></select></label>
@@ -156,6 +161,29 @@
         </div>
       </div>
     </form>
+  </section>
+  <section class="panel" id="photo-review" hidden>
+    <h2>Проверка по фото</h2>
+    <form id="photo-review-form" class="review-form">
+      <label>Предмет<select name="subject"><option value="math">Профильная математика</option><option value="russian">Русский язык</option></select></label>
+      <label>Фото условия и решения<input name="photo" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+      <label>Условие задания, если его нет на фото<textarea name="condition" maxlength="4000" rows="3"></textarea></label>
+      <p class="hint">Для проверки снимок отправляется в OpenAI. Снимай при хорошем освещении, чтобы были видны все строки.</p>
+      <div class="actions"><button type="submit" class="primary">Проверить фото</button><button type="button" data-open="check">К проверке</button></div>
+    </form>
+    <p id="photo-review-status" role="status"></p><section id="photo-review-result" class="exam-lesson" aria-label="Разбор фотографии" hidden></section>
+  </section>
+  <section class="panel" id="essay-review" hidden>
+    <h2>Проверка итогового сочинения</h2>
+    <form id="essay-review-form" class="review-form">
+      <label>Тема<input name="topic" type="text" maxlength="500" required></label>
+      <label>Текст сочинения<textarea name="essay" maxlength="20000" rows="10" required></textarea></label>
+      <p id="essay-word-count" class="hint">Примерный объём — 0 слов. Минимум — 250, рекомендуемый объём — от 350.</p>
+      <p class="hint">Для разбора по критериям текст отправляется в OpenAI. Самостоятельность написания проверяет эксперт.</p>
+      <div class="actions"><button type="submit" class="primary">Проверить сочинение</button><button type="button" data-open="check">К проверке</button></div>
+    </form>
+    <p><a class="exam-source" href="https://fipi.ru/itogovoe-sochinenie">Критерии и материалы ФИПИ</a></p>
+    <p id="essay-review-status" role="status"></p><section id="essay-review-result" class="exam-lesson" aria-label="Разбор сочинения" hidden></section>
   </section>
   <section class="panel" id="plan" hidden><h2>План подготовки</h2><p id="plan-intro" class="hint"></p><div id="steps"></div><div class="actions"><button data-open="quiz">К тренировке ЕГЭ</button></div></section>
   <section class="panel" id="stats" hidden><h2>Статистика</h2><p id="history-text"></p><progress id="meter" max="100" value="0" aria-label="Доля верных ответов"></progress><button data-open="plan">План подготовки</button></section>

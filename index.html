@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru" data-theme="blue">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Учёба в фокусе</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="exam-data.js" defer></script>
+  <script src="exam-topics.js" defer></script>
+  <script src="exam-reference.js" defer></script>
+  <script src="exam.js" defer></script>
+  <script src="exam-answers.js" defer></script>
+  <script src="exam-quiz.js" defer></script>
+  <script src="exam-check.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<header>
+  <button class="brand" data-open="home"><span class="icon" aria-hidden="true">◎</span><span><strong>ЕГЭ <em>AI</em></strong><small>Твой персональный<br>ИИ-ассистент</small></span></button>
+  <button class="icon settings" data-open="profile" aria-label="Настройки">⚙</button>
+</header>
+<main>
+  <div id="home">
+    <section class="hero">
+      <div class="hero-copy"><h1>Учёба<br><em>в фокусе</em></h1><p>Разбирай конспекты, тренируй темы и учись на своих ошибках</p></div>
+      <div class="target-art" aria-hidden="true"></div>
+    </section>
+    <section class="panel upload-panel">
+      <h2><span class="icon round" aria-hidden="true">▤</span> Разбор материала</h2>
+      <button class="dropzone" data-open="materials"><span class="upload-mark" aria-hidden="true">⇧</span><span>Вставь текст, загрузи файл<br>или выбери пример из теории</span></button>
+    </section>
+    <div class="shortcuts">
+      <button class="panel" data-open="quiz"><span class="icon" aria-hidden="true">▤</span><span>Решить<br>тест</span></button>
+      <button class="panel" data-open="theory"><span class="icon" aria-hidden="true">▶</span><span>Тренировка<br>по темам</span></button>
+      <button class="panel" data-open="plan"><span class="icon" aria-hidden="true">▥</span><span>Анализ<br>ошибок</span></button>
+    </div>
+    <section class="panel">
+      <div class="card-heading"><h2><span class="icon" aria-hidden="true">▥</span> Мой прогресс</h2><button class="text-btn" data-open="stats">Подробнее</button></div>
+      <div class="progress-preview">
+        <div class="mini-target" aria-hidden="true"></div>
+        <div class="metrics"><div><strong id="home-count">0</strong><small>ответов</small></div><div><strong id="home-percent">—</strong><small>точность</small></div></div>
+        <canvas id="trend" width="220" height="112" aria-label="Точность по последним попыткам" role="img"></canvas>
+      </div>
+    </section>
+    <section class="panel tip"><span class="icon" aria-hidden="true">✦</span><div><h2>Совет дня</h2><p id="tip-text">Добавь учебный материал и пройди первый тест.</p></div><button class="primary" id="tip-action" data-open="materials">Перейти</button></section>
+  </div>
+  <section class="panel" id="materials" hidden>
+    <h2>Разбор материала</h2>
+    <label for="notes">Вставь текст конспекта или загрузи файл</label>
+    <textarea id="notes" maxlength="16000" rows="8" placeholder="Например, конспект по истории или определения из учебника"></textarea>
+    <div class="actions">
+      <button class="primary" id="prepare">Разобрать материал</button>
+      <label class="file">Загрузить TXT / MD<input type="file" id="file" accept=".txt,.md,text/plain,text/markdown"></label>
+      <button type="button" id="sample" aria-haspopup="dialog">Выбрать пример</button>
+    </div>
+    <p class="hint">При подключённом ИИ текст отправляется в OpenAI для разбора.</p>
+    <dialog id="sample-dialog" aria-labelledby="sample-title">
+      <form method="dialog">
+        <h2 id="sample-title">Примеры из теории ЕГЭ</h2>
+        <div class="exam-controls">
+          <label for="sample-subject">Предмет<select id="sample-subject"><option value="math">Профильная математика</option><option value="russian">Русский язык</option></select></label>
+          <label for="sample-number">Номер задания<select id="sample-number"></select></label>
+          <label class="exam-topic-control" for="sample-topic">Подтема<select id="sample-topic"></select></label>
+        </div>
+        <p id="sample-preview" class="exam-lesson"></p>
+        <div class="actions">
+          <button type="button" class="primary" id="sample-use">Вставить условие</button>
+          <button value="cancel">Отмена</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+  <section class="panel" id="explain" hidden><h2>Разбор темы</h2><p id="mode" class="hint"></p><div id="summary"></div><div class="actions"><button data-open="materials">К материалу</button><button class="primary" data-open="quiz">Тренировка ЕГЭ</button></div></section>
+  <section class="panel" id="theory" hidden>
+    <div class="card-heading"><h2>Теория ЕГЭ-2027</h2><button id="exam-favorites-toggle" aria-expanded="false" aria-controls="exam-favorites">Избранное</button></div>
+    <section id="exam-favorites" class="exam-favorites" aria-label="Избранные разборы" hidden>
+      <p id="exam-favorites-empty" class="hint">Здесь появятся сохранённые разборы.</p>
+      <ul id="exam-favorites-list"></ul>
+    </section>
+    <div class="exam-controls">
+      <label for="exam-subject">Предмет<select id="exam-subject"><option value="math">Профильная математика</option><option value="russian">Русский язык</option></select></label>
+      <label for="exam-number">Номер задания<select id="exam-number"></select></label>
+      <label for="exam-topic" class="exam-topic-control"><span id="exam-topic-label">Тип задания</span><select id="exam-topic"></select></label>
+    </div>
+    <article id="exam-lesson" class="exam-lesson" aria-labelledby="exam-title">
+      <div class="exam-lesson-heading"><h3 id="exam-title"></h3><button id="exam-save" aria-label="Сохранить текущий разбор в избранное" aria-pressed="false">☆ В избранное</button></div>
+      <p id="exam-save-status" class="hint" role="status"></p>
+      <p id="exam-format" class="hint" role="status"></p>
+      <h4 id="exam-topic-title"></h4>
+      <h4>Что нужно знать</h4><p id="exam-rule"></p>
+      <h4 id="exam-reference-title"></h4><ul id="exam-reference"></ul>
+      <h4>Алгоритм</h4><ol id="exam-steps"></ol>
+      <h4>Учебный пример</h4><p id="exam-prompt"></p>
+      <details id="exam-solution" open><summary>Решение и ответ</summary><p id="exam-reasoning"></p><p id="exam-answer"></p></details>
+      <h4>Типичная ошибка</h4><p id="exam-mistake"></p>
+    </article>
+    <p class="hint">Нумерация, форматы и баллы взяты из спецификаций ФИПИ. Примеры составлены для обучения.</p>
+    <a class="exam-source" id="exam-source">Документы ФИПИ по предмету (ZIP)</a>
+  </section>
+  <section class="panel" id="quiz" hidden>
+    <h2>Тренировка ЕГЭ</h2>
+    <div class="exam-controls">
+      <label for="quiz-subject">Предмет<select id="quiz-subject"><option value="math">Профильная математика</option><option value="russian">Русский язык</option></select></label>
+      <label for="quiz-number">Номер задания<select id="quiz-number"></select></label>
+      <label for="quiz-topic" class="exam-topic-control">Тема<select id="quiz-topic"></select></label>
+    </div>
+    <div class="actions quiz-actions"><button class="primary" id="quiz-start">Начать тест</button></div>
+    <form class="exam-lesson" id="exam-quiz-form" hidden>
+      <h3 id="quiz-title"></h3>
+      <p id="quiz-position" class="hint"></p>
+      <p id="quiz-prompt"></p>
+      <label for="quiz-answer">Твой ответ</label>
+      <textarea id="quiz-answer" rows="3" maxlength="16000" required></textarea>
+      <button class="primary" id="quiz-check">Проверить ответ</button>
+      <div id="quiz-result" hidden>
+        <p id="quiz-verdict" role="status"></p>
+        <h4>Разбор</h4><p id="quiz-reasoning"></p>
+        <h4>Ответ для сверки</h4><p id="quiz-correct"></p>
+        <div class="actions" id="quiz-self-check" hidden>
+          <button type="button" id="quiz-self-correct">Мой ответ верный</button>
+          <button type="button" id="quiz-self-review">Нужно повторить</button>
+        </div>
+        <button type="button" class="primary" id="quiz-next">Следующий вопрос</button>
+      </div>
+    </form>
+  </section>
+  <section class="panel" id="check" hidden>
+    <h2>Проверка заданий</h2>
+    <p class="hint">Выбери задание из каталога ЕГЭ и введи свой ответ или решение.</p>
+    <div class="exam-controls">
+      <label for="check-subject">Предмет<select id="check-subject"><option value="math">Профильная математика</option><option value="russian">Русский язык</option></select></label>
+      <label for="check-number">Номер задания<select id="check-number"></select></label>
+      <label class="exam-topic-control" for="check-example">Пример из каталога<select id="check-example"></select></label>
+    </div>
+    <form class="exam-lesson" id="check-form">
+      <h3 id="check-title"></h3>
+      <p class="hint" id="check-format"></p>
+      <p id="check-prompt"></p>
+      <label for="check-answer">Твой ответ или решение</label>
+      <textarea id="check-answer" rows="4" maxlength="16000" required></textarea>
+      <div class="actions">
+        <button class="primary">Проверить</button>
+        <label class="file">Загрузить решение TXT / MD<input type="file" id="check-file" accept=".txt,.md,text/plain,text/markdown"></label>
+      </div>
+      <p class="hint" id="check-file-status" role="status"></p>
+      <div id="check-result" hidden>
+        <p id="check-verdict" role="status"></p>
+        <h4>Разбор</h4><p id="check-reasoning"></p>
+        <h4>Ответ для сверки</h4><p id="check-correct"></p>
+        <h4>Типичная ошибка</h4><p id="check-mistake"></p>
+        <div class="actions" id="check-self" hidden>
+          <button type="button" id="check-self-correct">Мой ответ верный</button>
+          <button type="button" id="check-self-review">Нужно повторить</button>
+        </div>
+      </div>
+    </form>
+  </section>
+  <section class="panel" id="plan" hidden><h2>План подготовки</h2><p id="plan-intro" class="hint"></p><div id="steps"></div><div class="actions"><button data-open="quiz">К тренировке ЕГЭ</button></div></section>
+  <section class="panel" id="stats" hidden><h2>Статистика</h2><p id="history-text"></p><progress id="meter" max="100" value="0" aria-label="Доля верных ответов"></progress><button data-open="plan">План подготовки</button></section>
+  <section class="panel" id="profile" hidden><h2>Профиль и настройки</h2><fieldset><legend>Цветовая тема</legend><div class="themes">
+    <label><input type="radio" name="theme" value="blue"> Синяя</label>
+    <label><input type="radio" name="theme" value="pink"> Розовая</label>
+    <label><input type="radio" name="theme" value="bronze"> Бронзовая</label>
+    <label><input type="radio" name="theme" value="mono"> Чёрно-белая</label>
+  </div></fieldset><p class="hint">Настройки и прогресс хранятся на этом устройстве.</p></section>
+  <p id="status" role="status"></p>
+</main>
+<nav aria-label="Разделы приложения">
+  <button data-view="home" aria-current="page"><span aria-hidden="true">⌂</span>Главная</button>
+  <button data-view="theory"><span aria-hidden="true">▤</span>Теория</button>
+  <button data-view="check"><span aria-hidden="true">✓</span>Проверка</button>
+  <button data-view="stats"><span aria-hidden="true">▥</span>Статистика</button>
+  <button data-view="profile"><span aria-hidden="true">♙</span>Профиль</button>
+</nav>
+</div>
+</body>
+</html>
